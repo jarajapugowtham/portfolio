@@ -62,15 +62,15 @@ const projects = [
 ];
 
 const certifications = [
-  "JavaScript — Infosys Springboard",
-  "GitHub Foundations — Microsoft Learn",
-  "Get Started with C# — Microsoft Learn",
-  "Get Started with AI-Assisted Development — Microsoft Learn",
-  "C Essentials 1 and 2 — Cisco Networking Academy",
-  "Python Essentials 1 and 2 — Cisco Networking Academy",
-  "Introduction to Artificial Intelligence — Infosys Springboard",
-  "AI and ML Research Program (Participation) — ULearn",
-  "MePro Level 10 (English) — Pearson"
+  { title: "JavaScript", issuer: "Infosys Springboard", mark: "I", category: "Development" },
+  { title: "GitHub Foundations", issuer: "Microsoft Learn", mark: "MS", category: "Development" },
+  { title: "Get Started with C#", issuer: "Microsoft Learn", mark: "MS", category: "Development" },
+  { title: "Get Started with AI-Assisted Development", issuer: "Microsoft Learn", mark: "MS", category: "AI" },
+  { title: "C Essentials 1 and 2", issuer: "Cisco Networking Academy", mark: "C", category: "Programming" },
+  { title: "Python Essentials 1 and 2", issuer: "Cisco Networking Academy", mark: "C", category: "Programming" },
+  { title: "Introduction to Artificial Intelligence", issuer: "Infosys Springboard", mark: "I", category: "AI" },
+  { title: "AI and ML Research Program", issuer: "ULearn · Participation", mark: "U", category: "AI" },
+  { title: "MePro Level 10 (English)", issuer: "Pearson", mark: "P", category: "Communication" }
 ];
 
 const hackathons = [
@@ -128,7 +128,7 @@ function App() {
             <div className="availability"><span className="pulse-dot"/> OPEN TO INTERNSHIPS & ENTRY-LEVEL ROLES</div>
             <p className="hero-kicker">HELLO, I'M</p>
             <h1>Jarajapu<br/><em>Gowtham<span>.</span></em></h1>
-            <div className="role-line"><span>ENTRY-LEVEL SOFTWARE DEVELOPER</span><i/> <span>MERN STACK</span></div>
+            <div className="role-line"><span>MERN STACK DEVELOPER</span><i/> <span>ENTRY-LEVEL SOFTWARE DEVELOPER</span></div>
             <p className="hero-description">I build practical web experiences with JavaScript, React and modern web technologies — turning ideas into responsive, useful applications.</p>
             <div className="hero-actions">
               <button className="button-primary" onClick={() => goTo("projects")}>EXPLORE MY WORK <ArrowUpRight size={16}/></button>
@@ -156,7 +156,7 @@ function App() {
         <section className="section-wrap content-section" id="about">
           <SectionTitle index="01" eyebrow="ABOUT ME" title={<>A developer in<br/><em>the making.</em></>} note="A little about my background, what I enjoy building and where I’m heading."/>
           <div className="about-layout">
-            <div className="about-lead reveal"><span className="big-quote">“</span><p>I’m <b>Gowtham</b>, a BCA Honours student from Visakhapatnam with a strong interest in web development. I enjoy creating clean interfaces, connecting APIs and learning how complete applications work.</p><p>My experience comes from hands-on projects, technical training and collaborative challenges. I’m continuing to improve my development skills one build at a time.</p><div className="signature-line"><span>JARAJAPU GOWTHAM</span><span>— 2026</span></div></div>
+            <div className="about-lead reveal"><span className="big-quote">“</span><p>I’m <b>Jarajapu Gowtham</b>, a BCA Honours student and entry-level <b>MERN Stack Developer</b> based in Visakhapatnam. I build responsive web interfaces with React and JavaScript, and I have hands-on project experience working with Node.js, Express.js, MongoDB and REST API integration.</p><p>Through individual and team projects, I have developed practical experience in frontend development, application workflows, database connectivity and version control. I’m focused on strengthening my full-stack development skills and contributing to real-world software projects through an internship or entry-level opportunity.</p><div className="signature-line"><span>JARAJAPU GOWTHAM</span><span>— 2026</span></div></div>
             <div className="about-side reveal"><div className="about-stat"><span>EDUCATION</span><strong>BCA Honours</strong><small>Aditya Degree College · 2024—2027</small></div><div className="about-stat"><span>PRIMARY FOCUS</span><strong>Web Development</strong><small>React · JavaScript · APIs</small></div><div className="about-stat"><span>BASED IN</span><strong>Visakhapatnam</strong><small>Andhra Pradesh, India</small></div><div className="about-stat"><span>LOOKING FOR</span><strong>Internships & Roles</strong><small>Entry-level software development</small></div></div>
           </div>
         </section>
@@ -200,7 +200,7 @@ function App() {
         <section className="section-wrap content-section credentials-section" id="credentials">
           <SectionTitle index="05" eyebrow="BEYOND THE CODE" title={<>Learning, competing<br/><em>and growing.</em></>} note="Certifications, hackathon participation and academic achievements."/>
           <div className="credential-layout">
-            <div className="credential-panel reveal"><div className="panel-heading"><Award size={18}/><h3>Certifications</h3><span>09</span></div><div className="credential-list">{certifications.map((c,i) => <div className="credential-row" key={c}><span>{String(i+1).padStart(2,"0")}</span><p>{c}</p><Check size={14}/></div>)}</div></div>
+            <div className="credential-panel credential-gallery-panel reveal"><div className="panel-heading"><Award size={18}/><h3>Certifications</h3><span>09 CREDENTIALS</span></div><p className="credential-intro">A growing record of technical learning, programming fundamentals and professional development.</p><div className="credential-grid">{certifications.map((c,i) => <article className="credential-card" key={c.title}><div className="credential-card-top"><span className="issuer-mark">{c.mark}</span><span className="credential-index">CREDENTIAL / {String(i+1).padStart(2,"0")}</span></div><div className="credential-card-body"><span className="credential-category">{c.category}</span><h4>{c.title}</h4><p>{c.issuer}</p></div><div className="credential-card-foot"><span>COMPLETED LEARNING</span><Award size={16}/></div></article>)}</div><p className="credential-footnote">Credential titles and issuing organizations are listed as provided. Verification links can be added when certificate URLs are available.</p></div>
             <div className="credential-right"><div className="credential-panel reveal"><div className="panel-heading"><Sparkles size={18}/><h3>Hackathons</h3></div>{hackathons.map((h,i)=><article className="hack-item" key={h.title}><span>{h.date}</span><h4>{h.title}</h4><b>{h.org}</b><p>{h.note}</p></article>)}</div><div className="achievement-panel reveal"><span>ACHIEVEMENTS</span><div><strong>1st</strong><p>Winner, Aditya Degree College Quiz (2025)</p></div><div><strong>1st</strong><p>First Place, Aditya Degree College Quiz — National Librarians Week (2024)</p></div></div></div>
           </div>
         </section>
