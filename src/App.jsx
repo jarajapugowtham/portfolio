@@ -81,6 +81,37 @@ const hackathons = [
 
 const navItems = ["Home", "About", "Projects", "Stack", "Journey", "Credentials", "Contact"];
 
+const techLogos = {
+  "JavaScript":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+  "Python":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+  "Java":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+  "C":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
+  "C#":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+  "HTML5":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+  "CSS3":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  "React.js":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+  "React Router":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactrouter/reactrouter-original.svg",
+  "Tailwind CSS":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+  "Bootstrap":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg",
+  "Vite":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
+  "Node.js":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+  "Express.js":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+  "REST APIs":"https://cdn.simpleicons.org/openapiinitiative/6BA539",
+  "JWT Authentication":"https://cdn.simpleicons.org/jsonwebtokens/FFFFFF",
+  "MongoDB":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+  "MySQL":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+  "Git":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+  "GitHub":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+  "VS Code":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+  "Vercel":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",
+  "Render":"https://cdn.simpleicons.org/render/FFFFFF",
+  "OpenWeather API":"https://cdn.simpleicons.org/openweathermap/EB6E4B"
+};
+
+function TechLogo({ name, className = "" }) {
+  return <img className={className} src={techLogos[name]} alt={name + " logo"} loading="lazy" onError={e => { e.currentTarget.style.opacity = "0"; }} />;
+}
+
 function SectionTitle({ index, eyebrow, title, note }) {
   return <div className="section-title"><div><span className="eyebrow">{index} / {eyebrow}</span><h2>{title}</h2></div>{note && <p>{note}</p>}</div>;
 }
@@ -156,8 +187,32 @@ function App() {
         <section className="section-wrap content-section" id="about">
           <SectionTitle index="01" eyebrow="ABOUT ME" title={<>A developer in<br/><em>the making.</em></>} note="A little about my background, what I enjoy building and where I’m heading."/>
           <div className="about-layout">
-            <div className="about-lead reveal"><div className="about-role-label"><span className="pulse-dot"/> ABOUT ME / MERN STACK DEVELOPER</div><h3 className="about-headline">Building useful<br/><em>digital experiences.</em></h3><p>I’m <b>Jarajapu Gowtham</b>, a BCA Honours student and MERN Stack Developer focused on building responsive and user-friendly web applications. I have hands-on project experience with <b>React.js, JavaScript, Node.js, Express.js and MongoDB</b>, along with REST API integration and database management.</p><p>I enjoy turning ideas into functional applications, solving development challenges and continuously improving my technical skills. I’m looking forward to contributing to real-world projects through software development internships and entry-level opportunities.</p><div className="about-tech-strip"><span>CORE STACK</span>{["React.js","JavaScript","Node.js","Express.js","MongoDB"].map(t=><b key={t}>{t}</b>)}</div><div className="signature-line"><span>JARAJAPU GOWTHAM</span><span>— DEVELOPER PROFILE</span></div></div>
-            <div className="about-side reveal"><div className="about-stat"><span><GraduationCap size={14}/> EDUCATION</span><strong>BCA Honours</strong><small>Aditya Degree College · 2024—2027</small></div><div className="about-stat"><span><Code2 size={14}/> DEVELOPMENT FOCUS</span><strong>MERN Stack</strong><small>Frontend · Backend · Databases</small></div><div className="about-stat"><span><MapPin size={14}/> BASED IN</span><strong>Visakhapatnam</strong><small>Andhra Pradesh, India</small></div><div className="about-stat"><span><BriefcaseBusiness size={14}/> CAREER OBJECTIVE</span><strong>Internships & Roles</strong><small>Entry-level software development</small></div><div className="about-strengths"><span>PROFESSIONAL STRENGTHS</span><div><b>01</b> Project-based development</div><div><b>02</b> API integration</div><div><b>03</b> Continuous learning</div></div></div>
+            <article className="about-lead reveal">
+              <div className="about-role-label"><span className="pulse-dot"/> DEVELOPER PROFILE <i/> MERN STACK DEVELOPER</div>
+              <div className="about-lead-topline"><span>01 / WHO I AM</span><span>VISAKHAPATNAM, INDIA</span></div>
+              <h3 className="about-headline">Building useful<br/><em>digital experiences.</em></h3>
+              <div className="about-summary">
+                <p>I'm <b>Jarajapu Gowtham</b>, a BCA Honours student and MERN Stack Developer focused on building responsive and user-friendly web applications. I have hands-on project experience with <b>React.js, JavaScript, Node.js, Express.js and MongoDB</b>, along with REST API integration and database management.</p>
+                <p>I enjoy turning ideas into functional applications, solving development challenges and continuously improving my technical skills. I'm looking forward to contributing to real-world projects through software development internships and entry-level opportunities.</p>
+              </div>
+              <div className="about-mern-feature">
+                <div className="mern-orbit"><span className="mern-core">MERN</span><i className="mern-node mern-react">R</i><i className="mern-node mern-nodejs">N</i><i className="mern-node mern-express">E</i><i className="mern-node mern-mongo">M</i></div>
+                <div><span className="about-mini-label">PRIMARY DEVELOPMENT STACK</span><strong>MongoDB · Express.js · React.js · Node.js</strong><small>Building responsive interfaces and connected web applications.</small></div>
+              </div>
+              <div className="about-availability"><span className="pulse-dot"/> OPEN TO SOFTWARE DEVELOPMENT INTERNSHIPS & ENTRY-LEVEL ROLES</div>
+            </article>
+            <aside className="about-side reveal">
+              <div className="about-side-heading"><span>PROFILE SNAPSHOT</span><b>JG / 2026</b></div>
+              <div className="about-stat"><span><GraduationCap size={15}/> EDUCATION</span><strong>BCA Honours</strong><small>Aditya Degree College · 2024—2027</small></div>
+              <div className="about-stat"><span><Code2 size={15}/> DEVELOPMENT FOCUS</span><strong>MERN Stack Developer</strong><small>Frontend · Backend · Database integration</small></div>
+              <div className="about-stat"><span><MapPin size={15}/> BASED IN</span><strong>Visakhapatnam</strong><small>Andhra Pradesh, India</small></div>
+              <div className="about-stat"><span><BriefcaseBusiness size={15}/> CAREER DIRECTION</span><strong>Internships & Entry-level roles</strong><small>Contributing to real-world software projects</small></div>
+              <div className="about-strengths"><span>DEVELOPMENT APPROACH</span><div><b>01</b> Build through practical projects</div><div><b>02</b> Learn by solving problems</div><div><b>03</b> Improve through consistent practice</div></div>
+            </aside>
+          </div>
+          <div className="about-stack-panel reveal">
+            <div className="about-stack-heading"><div><span>THE TECHNOLOGY ECOSYSTEM</span><h3>My complete <em>toolkit.</em></h3></div><p>Technologies and tools I've studied or used across my projects.</p></div>
+            <div className="about-logo-grid">{skills.map((skill,i)=><div className="about-logo-card" key={skill.name} style={{"--logo-index":i}}><div className="about-logo-image"><TechLogo name={skill.name}/></div><span>{skill.name}</span><small>{skill.group}</small></div>)}</div>
           </div>
         </section>
 
@@ -177,7 +232,7 @@ function App() {
         <section className="section-wrap content-section stack-section" id="stack">
           <SectionTitle index="03" eyebrow="TECHNICAL TOOLKIT" title={<>The tools behind<br/><em>the builds.</em></>} note="Technologies and tools I have studied or used across my projects. Skill levels are described honestly."/>
           <div className="stack-toolbar reveal">{groups.map(group => <button key={group} onClick={() => setFilter(group)} className={filter === group ? "filter-active" : ""}>{group}</button>)}</div>
-          <div className="stack-grid">{shownSkills.map((skill, i) => <div className="stack-item reveal" key={skill.name}><span className="stack-number">{String(i + 1).padStart(2, "0")}</span><div className="skill-logo-wrap"><img className="skill-logo" loading="lazy" src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${({JavaScript:"javascript",Python:"python",Java:"java",C:"c", "C#":"csharp",HTML5:"html5",CSS3:"css3","React.js":"react","React Router":"reactrouter","Tailwind CSS":"tailwindcss",Bootstrap:"bootstrap",Vite:"vite","Node.js":"nodejs","Express.js":"express", "REST APIs":"fastapi","JWT Authentication":"json",MongoDB:"mongodb",MySQL:"mysql",Git:"git",GitHub:"github","VS Code":"vscode",Vercel:"vercel",Render:"render","OpenWeather API":"googlecloud"})[skill.name] || "devicon"}/${({JavaScript:"javascript",Python:"python",Java:"java",C:"c", "C#":"csharp",HTML5:"html5",CSS3:"css3","React.js":"react","React Router":"reactrouter","Tailwind CSS":"tailwindcss",Bootstrap:"bootstrap",Vite:"vite","Node.js":"nodejs","Express.js":"express", "REST APIs":"fastapi","JWT Authentication":"json",MongoDB:"mongodb",MySQL:"mysql",Git:"git",GitHub:"github","VS Code":"vscode",Vercel:"vercel",Render:"render","OpenWeather API":"googlecloud"})[skill.name] || "devicon"}-original.svg`} alt="" onError={(e)=>{e.currentTarget.style.display="none"}}/><div><strong>{skill.name}</strong><small>{skill.group} · {skill.level}</small></div></div><ArrowUpRight size={15}/></div>)}</div>
+          <div className="stack-grid">{shownSkills.map((skill, i) => <div className="stack-item reveal" key={skill.name}><span className="stack-number">{String(i + 1).padStart(2, "0")}</span><div className="skill-logo-wrap"><TechLogo name={skill.name} className="skill-logo" /><div><strong>{skill.name}</strong><small>{skill.group} · {skill.level}</small></div></div><ArrowUpRight size={15}/></div>)}</div>
           <div className="stack-note"><Zap size={16}/> I’m continuously strengthening these skills through practice, projects and learning.</div>
         </section>
 
