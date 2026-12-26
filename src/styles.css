@@ -125,3 +125,37 @@ button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none
 @media(max-width:1000px){.about-layout{grid-template-columns:1fr}.about-lead{min-height:auto}.about-side{min-height:0}}
 @media(max-width:760px){.about-lead{padding:27px 24px}.about-headline{font-size:38px}.about-lead p{font-size:12px}.about-stat{min-height:130px;padding:19px 16px}.about-stat strong{font-size:15px}.about-strengths{padding:20px}}
 @media(max-width:430px){.about-side{grid-template-columns:1fr 1fr}.about-stat{min-height:125px;padding:15px 12px}.about-stat>span{font-size:8px}.about-stat strong{font-size:14px}.about-stat small{font-size:8px}.about-tech-strip>b{font-size:7px;padding:6px 7px}}
+
+
+/* Cinematic 3D profile depth pass */
+.about-layout{perspective:1600px;transform-style:preserve-3d}
+.about-lead,.about-side{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;transition:transform .65s cubic-bezier(.2,.75,.2,1),border-color .45s,box-shadow .45s}
+.about-lead{isolation:isolate;box-shadow:18px 24px 65px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045)}
+.about-lead:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-185px;top:-220px;border:1px solid rgba(92,240,173,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(92,240,173,.018),0 0 0 48px rgba(92,240,173,.012),0 0 70px rgba(92,240,173,.08);animation:aboutOrbit 24s linear infinite;pointer-events:none}
+.about-lead:after{z-index:-1;opacity:.75}
+@keyframes aboutOrbit{to{transform:rotate(360deg)}}
+.about-lead:hover{transform:perspective(1400px) rotateY(1.2deg) rotateX(.7deg) translateZ(12px);border-color:rgba(92,240,173,.36);box-shadow:24px 32px 85px rgba(0,0,0,.42),0 0 45px rgba(92,240,173,.08),inset 0 1px rgba(255,255,255,.07)}
+.about-side{position:relative;overflow:hidden;box-shadow:14px 22px 60px rgba(0,0,0,.28)}
+.about-side:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(92,240,173,.055),transparent 35%,transparent 68%,rgba(92,240,173,.035));opacity:.8}
+.about-side:hover{transform:perspective(1400px) rotateY(-1.2deg) rotateX(.7deg) translateZ(10px);border-color:rgba(92,240,173,.3);box-shadow:20px 30px 75px rgba(0,0,0,.4),0 0 35px rgba(92,240,173,.055)}
+.about-stat{position:relative;transform-style:preserve-3d;transition:background .35s,transform .4s,box-shadow .4s}
+.about-stat:hover{z-index:2;transform:translateZ(16px) scale(1.015);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.about-stat strong{transition:color .3s,transform .3s}
+.about-stat:hover strong{color:var(--green2);transform:translateZ(8px)}
+.about-role-label{box-shadow:0 8px 25px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)}
+.about-headline{position:relative;text-shadow:0 8px 35px rgba(0,0,0,.25)}
+.about-tech-strip{position:relative;transform-style:preserve-3d}
+.about-tech-strip>b{box-shadow:0 7px 16px rgba(0,0,0,.16);transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+.about-tech-strip>b:hover{transform:translateY(-5px) translateZ(12px) rotateX(8deg);background:rgba(92,240,173,.11);box-shadow:0 12px 25px rgba(0,0,0,.25),0 0 18px rgba(92,240,173,.08)}
+.about-strengths{position:relative;overflow:hidden}
+.about-strengths:after{content:"";position:absolute;top:0;left:-100%;width:60%;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);animation:strengthSweep 5s ease-in-out infinite}
+@keyframes strengthSweep{0%,35%{left:-100%}75%,100%{left:140%}}
+.about-strengths>div{transition:transform .3s,padding-left .3s,color .3s}
+.about-strengths>div:hover{padding-left:8px;color:#e8f8ed}
+.about-strengths>div:hover b{color:var(--green2)}
+/* Subtle cinematic light sweep on major content panels */
+.project-card,.credential-panel,.journey-column{position:relative;isolation:isolate}
+.project-card:after,.credential-panel:after,.journey-column:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(92,240,173,.055) 48%,transparent 72%);transform:translateX(-130%);transition:transform .9s ease}
+.project-card:hover:after,.credential-panel:hover:after,.journey-column:hover:after{transform:translateX(130%)}
+@media(max-width:1000px){.about-lead:hover,.about-side:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.about-lead:before,.about-strengths:after{animation:none}.about-lead:hover,.about-side:hover,.about-stat:hover,.about-tech-strip>b:hover{transform:none}.project-card:after,.credential-panel:after,.journey-column:after{display:none}}
