@@ -36,15 +36,7 @@ const skills = [
 
 const projects = [
   {
-    n: "01", name: "APSCHE Practice Portal", category: "MERN APPLICATION",
-    description: "A student counselling practice portal built around guided workflows, secure access and a responsive interface. Includes role-based access and option-freeze functionality.",
-    stack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
-    live: "https://apsche-practicemodel.vercel.app",
-    github: "https://github.com/jarajapugowtham/Apsche.practicemodel",
-    art: "apsche", featured: true
-  },
-  {
-    n: "02", name: "PharmaVexa", category: "PHARMACY MANAGEMENT UI",
+    n: "01", name: "PharmaVexa", category: "PHARMACY MANAGEMENT UI",
     description: "A responsive pharmacy management interface with dashboard, medicine catalogue, inventory, sales, analytics, alerts and profile sections.",
     stack: ["React.js", "JavaScript", "Vite", "React Router", "CSS3"],
     live: "https://pharma-vexa.vercel.app/",
@@ -52,7 +44,7 @@ const projects = [
     art: "pharma"
   },
   {
-    n: "03", name: "Sky Cast", category: "WEATHER APPLICATION",
+    n: "02", name: "Sky Cast", category: "WEATHER APPLICATION",
     description: "A real-time weather application using the OpenWeather API, with city search, geolocation, favourite cities, forecast information and unit settings.",
     stack: ["JavaScript", "HTML5", "CSS3", "OpenWeather API"],
     live: "https://sky-cast-gamma-steel.vercel.app",
@@ -60,7 +52,7 @@ const projects = [
     art: "sky"
   },
   {
-    n: "04", name: "DigiWallet", category: "TEAM PROJECT",
+    n: "03", name: "DigiWallet", category: "TEAM PROJECT",
     description: "A digital wallet team project. Contributed to frontend and backend components, API integration and MongoDB data management.",
     stack: ["MongoDB", "Express.js", "React.js", "Node.js"],
     live: "",
@@ -173,7 +165,6 @@ function App() {
           <SectionTitle index="02" eyebrow="SELECTED PROJECTS" title={<>Ideas made<br/><em>interactive.</em></>} note="A selection of applications and collaborative work. Explore the live builds and source code."/>
           <div className="projects-grid">{projects.map(project => <article className={project.featured ? "project-card project-featured reveal" : "project-card reveal"} key={project.n}>
             <div className={"project-visual " + project.art}><div className="visual-top"><span>PROJECT / {project.n}</span><span>{project.category}</span></div>
-              {project.art === "apsche" && <div className="mock-dashboard"><div className="mock-sidebar"><b>APSCHE</b><i/><i/><i/><i/></div><div className="mock-main"><small>STUDENT PORTAL</small><strong>Practice. Prepare.<br/><em>Progress.</em></strong><div className="mock-bars"><i/><i/><i/></div><div className="mock-boxes"><i/><i/><i/></div></div></div>}
               {project.art === "pharma" && <div className="pharma-visual"><div className="pharma-symbol">✚</div><strong>PHARMA<span>VEXA</span></strong><small>SMART PHARMACY WORKSPACE</small><div className="pharma-orbit"/></div>}
               {project.art === "sky" && <div className="weather-visual"><span>VISAKHAPATNAM</span><div className="weather-sun">☼</div><strong>28°</strong><small>PARTLY CLOUDY</small><div className="weather-foot"><i/><i/><i/><i/></div></div>}
               {project.art === "wallet" && <div className="wallet-visual"><div className="wallet-card-art"><span>DIGIWALLET</span><b>◈</b><small>YOUR DIGITAL WALLET</small><strong>•••• &nbsp;•••• &nbsp;••••</strong></div><div className="wallet-disc"/></div>}
@@ -186,7 +177,7 @@ function App() {
         <section className="section-wrap content-section stack-section" id="stack">
           <SectionTitle index="03" eyebrow="TECHNICAL TOOLKIT" title={<>The tools behind<br/><em>the builds.</em></>} note="Technologies and tools I have studied or used across my projects. Skill levels are described honestly."/>
           <div className="stack-toolbar reveal">{groups.map(group => <button key={group} onClick={() => setFilter(group)} className={filter === group ? "filter-active" : ""}>{group}</button>)}</div>
-          <div className="stack-grid">{shownSkills.map((skill, i) => <div className="stack-item reveal" key={skill.name}><span className="stack-number">{String(i + 1).padStart(2, "0")}</span><div><strong>{skill.name}</strong><small>{skill.group} · {skill.level}</small></div><ArrowUpRight size={15}/></div>)}</div>
+          <div className="stack-grid">{shownSkills.map((skill, i) => <div className="stack-item reveal" key={skill.name}><span className="stack-number">{String(i + 1).padStart(2, "0")}</span><div className="skill-logo-wrap"><img className="skill-logo" loading="lazy" src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${({JavaScript:"javascript",Python:"python",Java:"java",C:"c", "C#":"csharp",HTML5:"html5",CSS3:"css3","React.js":"react","React Router":"reactrouter","Tailwind CSS":"tailwindcss",Bootstrap:"bootstrap",Vite:"vite","Node.js":"nodejs","Express.js":"express", "REST APIs":"fastapi","JWT Authentication":"json",MongoDB:"mongodb",MySQL:"mysql",Git:"git",GitHub:"github","VS Code":"vscode",Vercel:"vercel",Render:"render","OpenWeather API":"googlecloud"})[skill.name] || "devicon"}/${({JavaScript:"javascript",Python:"python",Java:"java",C:"c", "C#":"csharp",HTML5:"html5",CSS3:"css3","React.js":"react","React Router":"reactrouter","Tailwind CSS":"tailwindcss",Bootstrap:"bootstrap",Vite:"vite","Node.js":"nodejs","Express.js":"express", "REST APIs":"fastapi","JWT Authentication":"json",MongoDB:"mongodb",MySQL:"mysql",Git:"git",GitHub:"github","VS Code":"vscode",Vercel:"vercel",Render:"render","OpenWeather API":"googlecloud"})[skill.name] || "devicon"}-original.svg`} alt="" onError={(e)=>{e.currentTarget.style.display="none"}}/><div><strong>{skill.name}</strong><small>{skill.group} · {skill.level}</small></div></div><ArrowUpRight size={15}/></div>)}</div>
           <div className="stack-note"><Zap size={16}/> I’m continuously strengthening these skills through practice, projects and learning.</div>
         </section>
 
