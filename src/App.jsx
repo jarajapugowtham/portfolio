@@ -108,6 +108,22 @@ const techLogos = {
   "OpenWeather API":"https://cdn.simpleicons.org/openweathermap/EB6E4B"
 };
 
+const issuerLogos = {
+  "Infosys Springboard": "https://cdn.simpleicons.org/infosys/007CC3",
+  "Microsoft Learn": "https://cdn.simpleicons.org/microsoft/FFFFFF",
+  "Cisco Networking Academy": "https://cdn.simpleicons.org/cisco/049FD9",
+  "Pearson": "https://cdn.simpleicons.org/pearson/FFFFFF",
+  "ULearn · Participation": ""
+};
+
+function IssuerLogo({ issuer, mark }) {
+  const [failed, setFailed] = useState(false);
+  const src = issuerLogos[issuer];
+  return src && !failed
+    ? <img className="issuer-logo-image" src={src} alt={issuer + " logo"} loading="lazy" onError={() => setFailed(true)} />
+    : <span className="issuer-mark issuer-mark-fallback">{mark}</span>;
+}
+
 function TechLogo({ name, className = "" }) {
   return <img className={className} src={techLogos[name]} alt={name + " logo"} loading="lazy" onError={e => { e.currentTarget.style.opacity = "0"; }} />;
 }
@@ -255,7 +271,7 @@ function App() {
         <section className="section-wrap content-section credentials-section" id="credentials">
           <SectionTitle index="05" eyebrow="BEYOND THE CODE" title={<>Learning, competing<br/><em>and growing.</em></>} note="Certifications, hackathon participation and academic achievements."/>
           <div className="credential-layout">
-            <div className="credential-panel credential-gallery-panel reveal"><div className="panel-heading"><Award size={18}/><h3>Certifications</h3><span>09 CREDENTIALS</span></div><p className="credential-intro">A growing record of technical learning, programming fundamentals and professional development.</p><div className="credential-grid">{certifications.map((c,i) => <article className="credential-card" key={c.title}><div className="credential-card-top"><span className="issuer-mark">{c.mark}</span><span className="credential-index">CREDENTIAL / {String(i+1).padStart(2,"0")}</span></div><div className="credential-card-body"><span className="credential-category">{c.category}</span><h4>{c.title}</h4><p>{c.issuer}</p></div><div className="credential-card-foot"><span>COMPLETED LEARNING</span><Award size={16}/></div></article>)}</div><p className="credential-footnote">Credential titles and issuing organizations are listed as provided. Verification links can be added when certificate URLs are available.</p></div>
+            <div className="credential-panel credential-gallery-panel reveal"><div className="panel-heading"><Award size={18}/><h3>Certifications</h3><span>09 CREDENTIALS</span></div><p className="credential-intro">A growing record of technical learning, programming fundamentals and professional development.</p><div className="credential-grid">{certifications.map((c,i) => <article className="credential-card" key={c.title}><div className="credential-card-top"><IssuerLogo issuer={c.issuer} mark={c.mark} /><span className="credential-index">CREDENTIAL / {String(i+1).padStart(2,"0")}</span></div><div className="credential-card-body"><span className="credential-category">{c.category}</span><h4>{c.title}</h4><p>{c.issuer}</p></div><div className="credential-card-foot"><span>COMPLETED LEARNING</span><Award size={16}/></div></article>)}</div><p className="credential-footnote">Credential titles and issuing organizations are listed as provided. Verification links can be added when certificate URLs are available.</p></div>
             <div className="credential-right"><div className="credential-panel reveal"><div className="panel-heading"><Sparkles size={18}/><h3>Hackathons</h3></div>{hackathons.map((h,i)=><article className="hack-item" key={h.title}><span>{h.date}</span><h4>{h.title}</h4><b>{h.org}</b><p>{h.note}</p></article>)}</div><div className="achievement-panel reveal"><span>ACHIEVEMENTS</span><div><strong>1st</strong><p>Winner, Aditya Degree College Quiz (2025)</p></div><div><strong>1st</strong><p>First Place, Aditya Degree College Quiz — National Librarians Week (2024)</p></div></div></div>
           </div>
         </section>
