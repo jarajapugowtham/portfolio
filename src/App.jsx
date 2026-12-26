@@ -176,7 +176,7 @@ const projects = [
     title: "PharmaVexa",
     type: "FULL STACK",
     description:
-      "A modern healthcare-focused web application designed with React and a responsive interface for presenting pharmaceutical and healthcare information.",
+      "A pharmacy-focused web application built with a responsive React interface to organize and present pharmacy-related information and workflows.",
     className: "pharma-art",
     visual: "pharma",
     live: "https://pharma-vexa.vercel.app/",
@@ -434,11 +434,7 @@ function App() {
             </h2>
 
             <p className="hero-text">
-              BCA student and aspiring Software
-              Developer building responsive
-              full-stack web applications with
-              React.js, Node.js, Express.js,
-              MongoDB and modern web technologies.
+              BCA student focused on building practical, responsive web applications. I work with JavaScript, React.js, Node.js, Express.js and MongoDB, and continue strengthening my full-stack development skills through hands-on projects.
             </p>
 
             <div className="social-row">
@@ -468,7 +464,7 @@ function App() {
                 className="icon-btn"
                 onClick={() =>
                   (window.location.href =
-                    "mailto:jamjapugowtham0651@gmail.com")
+                    "mailto:Jarajapugowtham0851@gmail.com")
                 }
               >
                 <Mail />
@@ -572,11 +568,11 @@ function App() {
                 <strong>
                   Jarajapu Gowtham
                 </strong>
-                , a BCA student and aspiring
-                Software Developer focused on
-                creating responsive, practical
-                and user-friendly web
-                applications.
+                , a BCA student focused on building
+                practical, responsive and
+                user-friendly web applications
+                with modern JavaScript
+                technologies.
               </p>
 
               <p>
@@ -613,7 +609,7 @@ function App() {
                   <Code2 />
                   <b>Focus</b>
                   <span>
-                    Full-Stack Development
+                    Frontend & API Integration
                   </span>
                 </div>
 
@@ -1046,6 +1042,19 @@ function App() {
                   </div>
                 </div>
 
+
+                <div className="timeline-item">
+                  <div className="dot" />
+                  <div>
+                    <div className="item-top">
+                      <h3>Diploma — Mechanical Engineering</h3>
+                      <span>COMPLETED</span>
+                    </div>
+                    <small>SRI SHIVANI COLLEGE OF ENGINEERING</small>
+                    <p>Completed diploma studies in Mechanical Engineering.</p>
+                  </div>
+                </div>
+
                 <div className="timeline-item">
                   <div className="dot" />
 
@@ -1062,8 +1071,7 @@ function App() {
                     </div>
 
                     <small>
-                      GOVERNMENT JUNIOR
-                      COLLEGE
+                      APOSS BOARD — MPC
                     </small>
                   </div>
                 </div>
@@ -1154,9 +1162,9 @@ function App() {
                 jamjapugowtham0651@gmail.com
               </a>
 
-              <a href="tel:+916305243380">
+              <a href="tel:+916305243360">
                 <Phone size={15} />
-                +91 6305243380
+                +91 6305243360
               </a>
 
               <span>
